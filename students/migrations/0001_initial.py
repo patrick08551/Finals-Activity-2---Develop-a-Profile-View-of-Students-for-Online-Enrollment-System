@@ -1,0 +1,5 @@
+from django.db import migrations, models
+class Migration(migrations.Migration):
+    initial=True
+    dependencies=[]
+    operations=[migrations.CreateModel(name='Student',fields=[('id',models.BigAutoField(primary_key=True,serialize=False)),('student_id',models.CharField(max_length=30,unique=True)),('first_name',models.CharField(max_length=80)),('last_name',models.CharField(max_length=80)),('email',models.EmailField(max_length=254)),('phone',models.CharField(max_length=30,blank=True)),('birth_date',models.DateField(null=True,blank=True)),('address',models.TextField(blank=True)),('program',models.CharField(max_length=100)),('year',models.PositiveSmallIntegerField(choices=[(i,f'Year {i}') for i in range(1,5)])),('section',models.CharField(max_length=20)),('previous_school',models.CharField(max_length=150,blank=True)),('guardian',models.CharField(max_length=100,blank=True)),('status',models.CharField(max_length=20,choices=[('Enrolled','Enrolled'),('Pending','Pending')],default='Enrolled'))],options={'ordering':['last_name','first_name']})]

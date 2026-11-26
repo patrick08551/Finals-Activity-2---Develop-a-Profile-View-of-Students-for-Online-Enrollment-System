@@ -1,0 +1,36 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}EnrollSpace{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+  <header>
+    <a class="brand" href="{% url 'home' %}"><span class="logo">E</span> EnrollSpace</a>
+    <nav aria-label="Main navigation">
+      {% if user.is_authenticated %}
+      <a href="{% url 'dashboard' %}">Students</a>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="outline">Sign out</button></form>
+      {% else %}
+      <a href="{% url 'login' %}">Sign in</a><a class="button" href="{% url 'register' %}">Register</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% if messages %}
+    <div class="notifications" aria-label="Notifications">
+      {% for message in messages %}
+      <div class="notice {{ message.tags }}" role="status">
+        <span class="success-seal" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="18"/><path d="m11 20 6 6 12-13"/></svg></span>
+        <div><strong>{% if message.tags == 'success' %}You're all set{% else %}Update{% endif %}</strong><p>{{ message }}</p></div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

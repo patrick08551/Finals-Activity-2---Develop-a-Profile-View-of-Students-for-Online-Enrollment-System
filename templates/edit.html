@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<a href="{% url 'dashboard' %}">← Back to students</a><section class="card editor"><h1>{% if s %}Edit student{% else %}Add student{% endif %}</h1><form method="post">{% csrf_token %}{{ form.as_p }}<button class="button">Save student</button></form></section>{% endblock %}

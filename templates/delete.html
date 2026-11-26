@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<section class="card auth"><h1>Delete student?</h1><p>This permanently removes {{ s }} from the directory.</p><form method="post">{% csrf_token %}<button class="button">Confirm deletion</button> <a href="{% url 'detail' s.pk %}">Cancel</a></form></section>{% endblock %}
